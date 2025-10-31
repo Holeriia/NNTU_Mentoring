@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="NNTU_Mentoring">
+        <createTable tableName="APPLICATION">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_APPLICATION"/>
+            </column>
+            <column name="TITLE" type="VARCHAR(255)"/>
+            <column name="DESCRIPTION" type="VARCHAR(255)"/>
+            <column name="STATUS" type="VARCHAR(255)"/>
+            <column name="PROCESS_DIRECTION" type="VARCHAR(255)"/>
+            <column name="INITIATOR_ID" type="UUID"/>
+            <column name="APPROVED_RECIPIENT_ID" type="UUID"/>
+            <column name="CURRENT_PRIORITY_INDEX" type="INT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="NNTU_Mentoring">
+        <createTable tableName="APPLICATION_CLARIFICATION">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_APPLICATION_CLARIFICATION"/>
+            </column>
+            <column name="APPLICATION_ID" type="UUID"/>
+            <column name="AUTHOR_ID" type="UUID"/>
+            <column name="TEXT" type="VARCHAR(255)"/>
+            <column name="CREATION_DATE" type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="NNTU_Mentoring">
+        <createTable tableName="ASSIGNMENT">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_ASSIGNMENT"/>
+            </column>
+            <column name="APPLICATION_ID" type="UUID"/>
+            <column name="MENTOR_ID" type="UUID"/>
+            <column name="EXECUTOR_ID" type="UUID"/>
+            <column name="FINAL_TOPIC" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="4" author="NNTU_Mentoring">
+        <createTable tableName="MENTOR_PRIORITY">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_MENTOR_PRIORITY"/>
+            </column>
+            <column name="APPLICATION_ID" type="UUID"/>
+            <column name="PRIORITY_USER_ID" type="UUID"/>
+            <column name="PRIORITY_NUMBER" type="INT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="5" author="NNTU_Mentoring">
+        <createTable tableName="SPACE_">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_SPACE_"/>
+            </column>
+            <column name="NAME" type="VARCHAR(255)"/>
+            <column name="DESCRIPTION" type="VARCHAR(255)"/>
+            <column name="OWNER_ID" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="6" author="NNTU_Mentoring">
+        <createTable tableName="SPACE_MEMBERSHIP">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_SPACE_MEMBERSHIP"/>
+            </column>
+            <column name="USER_ID" type="UUID"/>
+            <column name="SPACE_ID" type="UUID"/>
+            <column name="CONTEXT_ROLE" type="VARCHAR(255)"/>
+            <column name="MAX_ASSIGNMENTS" type="INT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="7" author="NNTU_Mentoring">
+        <createIndex indexName="IDX_APPLICATION_APPROVED_RECIPIENT" tableName="APPLICATION">
+            <column name="APPROVED_RECIPIENT_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="APPROVED_RECIPIENT_ID" baseTableName="APPLICATION"
+                                 constraintName="FK_APPLICATION_ON_APPROVED_RECIPIENT" referencedColumnNames="ID"
+                                 referencedTableName="USER_"/>
+    </changeSet>
+    <changeSet id="8" author="NNTU_Mentoring">
+        <createIndex indexName="IDX_APPLICATION_CLARIFICATION_APPLICATION" tableName="APPLICATION_CLARIFICATION">
+            <column name="APPLICATION_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="APPLICATION_ID" baseTableName="APPLICATION_CLARIFICATION"
+                                 constraintName="FK_APPLICATION_CLARIFICATION_ON_APPLICATION" referencedColumnNames="ID"
+                                 referencedTableName="APPLICATION"/>
+    </changeSet>
+    <changeSet id="9" author="NNTU_Mentoring">
+        <createIndex indexName="IDX_APPLICATION_CLARIFICATION_AUTHOR" tableName="APPLICATION_CLARIFICATION">
+            <column name="AUTHOR_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="AUTHOR_ID" baseTableName="APPLICATION_CLARIFICATION"
+                                 constraintName="FK_APPLICATION_CLARIFICATION_ON_AUTHOR" referencedColumnNames="ID"
+                                 referencedTableName="USER_"/>
+    </changeSet>
+    <changeSet id="10" author="NNTU_Mentoring">
+        <createIndex indexName="IDX_APPLICATION_INITIATOR" tableName="APPLICATION">
+            <column name="INITIATOR_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="INITIATOR_ID" baseTableName="APPLICATION"
+                                 constraintName="FK_APPLICATION_ON_INITIATOR" referencedColumnNames="ID"
+                                 referencedTableName="USER_"/>
+    </changeSet>
+    <changeSet id="11" author="NNTU_Mentoring">
+        <createIndex indexName="IDX_ASSIGNMENT_APPLICATION" tableName="ASSIGNMENT">
+            <column name="APPLICATION_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="APPLICATION_ID" baseTableName="ASSIGNMENT"
+                                 constraintName="FK_ASSIGNMENT_ON_APPLICATION" referencedColumnNames="ID"
+                                 referencedTableName="APPLICATION"/>
+    </changeSet>
+    <changeSet id="12" author="NNTU_Mentoring">
+        <createIndex indexName="IDX_ASSIGNMENT_EXECUTOR" tableName="ASSIGNMENT">
+            <column name="EXECUTOR_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="EXECUTOR_ID" baseTableName="ASSIGNMENT"
+                                 constraintName="FK_ASSIGNMENT_ON_EXECUTOR" referencedColumnNames="ID"
+                                 referencedTableName="USER_"/>
+    </changeSet>
+    <changeSet id="13" author="NNTU_Mentoring">
+        <createIndex indexName="IDX_ASSIGNMENT_MENTOR" tableName="ASSIGNMENT">
+            <column name="MENTOR_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="MENTOR_ID" baseTableName="ASSIGNMENT"
+                                 constraintName="FK_ASSIGNMENT_ON_MENTOR" referencedColumnNames="ID"
+                                 referencedTableName="USER_"/>
+    </changeSet>
+    <changeSet id="14" author="NNTU_Mentoring">
+        <createIndex indexName="IDX_MENTOR_PRIORITY_APPLICATION" tableName="MENTOR_PRIORITY">
+            <column name="APPLICATION_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="APPLICATION_ID" baseTableName="MENTOR_PRIORITY"
+                                 constraintName="FK_MENTOR_PRIORITY_ON_APPLICATION" referencedColumnNames="ID"
+                                 referencedTableName="APPLICATION"/>
+    </changeSet>
+    <changeSet id="15" author="NNTU_Mentoring">
+        <createIndex indexName="IDX_MENTOR_PRIORITY_PRIORITY_USER" tableName="MENTOR_PRIORITY">
+            <column name="PRIORITY_USER_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="PRIORITY_USER_ID" baseTableName="MENTOR_PRIORITY"
+                                 constraintName="FK_MENTOR_PRIORITY_ON_PRIORITY_USER" referencedColumnNames="ID"
+                                 referencedTableName="USER_"/>
+    </changeSet>
+    <changeSet id="16" author="NNTU_Mentoring">
+        <createIndex indexName="IDX_SPACE_MEMBERSHIP_SPACE" tableName="SPACE_MEMBERSHIP">
+            <column name="SPACE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="SPACE_ID" baseTableName="SPACE_MEMBERSHIP"
+                                 constraintName="FK_SPACE_MEMBERSHIP_ON_SPACE" referencedColumnNames="ID"
+                                 referencedTableName="SPACE_"/>
+    </changeSet>
+    <changeSet id="17" author="NNTU_Mentoring">
+        <createIndex indexName="IDX_SPACE_MEMBERSHIP_USER" tableName="SPACE_MEMBERSHIP">
+            <column name="USER_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="USER_ID" baseTableName="SPACE_MEMBERSHIP"
+                                 constraintName="FK_SPACE_MEMBERSHIP_ON_USER" referencedColumnNames="ID"
+                                 referencedTableName="USER_"/>
+    </changeSet>
+    <changeSet id="18" author="NNTU_Mentoring">
+        <createIndex indexName="IDX_SPACE__OWNER" tableName="SPACE_">
+            <column name="OWNER_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="OWNER_ID" baseTableName="SPACE_" constraintName="FK_SPACE__ON_OWNER"
+                                 referencedColumnNames="ID" referencedTableName="USER_"/>
+    </changeSet>
+</databaseChangeLog>
