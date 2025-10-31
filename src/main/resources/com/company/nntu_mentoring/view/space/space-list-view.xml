@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://spaceListView.title"
+      focusComponent="spacesDataGrid">
+    <data>
+        <collection id="spacesDc"
+                    class="com.company.nntu_mentoring.entity.Space">
+            <fetchPlan extends="_base">
+                <property name="owner" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="spacesDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from Space_ e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="spacesDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createButton" action="spacesDataGrid.createAction"/>
+            <button id="editButton" action="spacesDataGrid.editAction"/>
+            <button id="removeButton" action="spacesDataGrid.removeAction"/>
+            <simplePagination id="pagination" dataLoader="spacesDl"/>
+        </hbox>
+        <dataGrid id="spacesDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="spacesDc"
+                  columnReorderingAllowed="true">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="name"/>
+                <column property="description"/>
+                <column property="owner"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>
