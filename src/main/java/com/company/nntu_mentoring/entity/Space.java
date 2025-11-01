@@ -1,10 +1,12 @@
 package com.company.nntu_mentoring.entity;
 
 import io.jmix.core.entity.annotation.JmixGeneratedValue;
+import io.jmix.core.metamodel.annotation.Composition;
 import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import jakarta.persistence.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @JmixEntity
@@ -28,6 +30,18 @@ public class Space {
     @JoinColumn(name = "OWNER_ID")
     @ManyToOne(fetch = FetchType.LAZY)
     private User owner;
+
+    @Composition
+    @OneToMany(mappedBy = "space", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<SpaceMembership> memberships;
+
+    public List<SpaceMembership> getMemberships() {
+        return memberships;
+    }
+
+    public void setMemberships(List<SpaceMembership> memberships) {
+        this.memberships = memberships;
+    }
 
     public User getOwner() {
         return owner;

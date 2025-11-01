@@ -44,7 +44,7 @@ public class Application {
     @Column(name = "CURRENT_PRIORITY_INDEX")
     private Integer currentPriorityIndex;
 
-    @OneToMany(mappedBy = "application")
+    @OneToMany(mappedBy = "application", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MentorPriority> priorities;
 
     @OneToMany(mappedBy = "application")

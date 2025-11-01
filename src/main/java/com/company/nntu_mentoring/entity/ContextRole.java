@@ -6,9 +6,9 @@ import org.springframework.lang.Nullable;
 
 public enum ContextRole implements EnumClass<String> {
 
-    SUPERVISOR("A"),
-    EXECUTOR("B"),
-    OWNER("C");
+    SUPERVISOR("S"),
+    EXECUTOR("E");
+//    OWNER("O");
 
     private final String id;
 

@@ -1,6 +1,8 @@
 package com.company.nntu_mentoring.entity;
 
+import io.jmix.core.DeletePolicy;
 import io.jmix.core.entity.annotation.JmixGeneratedValue;
+import io.jmix.core.entity.annotation.OnDeleteInverse;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import jakarta.persistence.*;
 
@@ -18,8 +20,9 @@ public class SpaceMembership {
     @Id
     private UUID id;
 
-    @JoinColumn(name = "USER_ID")
+    @OnDeleteInverse(DeletePolicy.CASCADE)
     @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "USER_ID")
     private User user;
 
     @JoinColumn(name = "SPACE_ID")

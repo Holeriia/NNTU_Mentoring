@@ -8,6 +8,9 @@
                     class="com.company.nntu_mentoring.entity.Space">
             <fetchPlan extends="_base">
                 <property name="owner" fetchPlan="_instance_name"/>
+                <property name="memberships" fetchPlan="_base">
+                    <property name="user" fetchPlan="_instance_name"/>
+                </property>
             </fetchPlan>
             <loader id="spacesDl" readOnly="true">
                 <query>

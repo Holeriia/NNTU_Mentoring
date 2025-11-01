@@ -8,9 +8,7 @@
                     class="com.company.nntu_mentoring.entity.SpaceMembership">
             <fetchPlan extends="_base">
                 <property name="user" fetchPlan="_instance_name"/>
-                <property name="space" fetchPlan="_base">
-                    <property name="owner" fetchPlan="_instance_name"/>
-                </property>
+                <property name="space" fetchPlan="_instance_name"/>
             </fetchPlan>
             <loader id="spaceMembershipsDl" readOnly="true">
                 <query>
@@ -18,16 +16,6 @@
                 </query>
             </loader>
         </collection>
-        <instance id="spaceMembershipDc"
-                  class="com.company.nntu_mentoring.entity.SpaceMembership">
-            <fetchPlan extends="_base">
-                <property name="user" fetchPlan="_instance_name"/>
-                <property name="space" fetchPlan="_base">
-                    <property name="owner" fetchPlan="_instance_name"/>
-                </property>
-            </fetchPlan>
-            <loader id="spaceMembershipDl"/>
-        </instance>
     </data>
     <facets>
         <dataLoadCoordinator auto="true"/>
@@ -40,67 +28,37 @@
         <action id="selectAction" type="lookup_select"/>
         <action id="discardAction" type="lookup_discard"/>
     </actions>
-    <layout padding="false">
-        <formLayout id="layoutWrapper" classNames="master-detail-layout" height="100%">
-            <vbox id="listLayout" height="100%">
-                <genericFilter id="genericFilter"
-                               dataLoader="spaceMembershipsDl">
-                    <properties include=".*"/>
-                </genericFilter>
-                <hbox id="buttonsPanel" classNames="buttons-panel">
-                    <button id="createButton" action="spaceMembershipsDataGrid.createAction"/>
-                    <button id="editButton" action="spaceMembershipsDataGrid.editAction"/>
-                    <button id="removeButton" action="spaceMembershipsDataGrid.removeAction"/>
-                    <simplePagination id="pagination" dataLoader="spaceMembershipsDl"/>
-                </hbox>
-                <dataGrid id="spaceMembershipsDataGrid"
-                          width="100%"
-                          minHeight="20em"
-                          dataContainer="spaceMembershipsDc"
-                          columnReorderingAllowed="true">
-                    <actions>
-                        <action id="createAction" type="list_create"/>
-                        <action id="editAction" type="list_edit"/>
-                        <action id="removeAction" type="list_remove"/>
-                    </actions>
-                    <columns resizable="true">
-                        <column property="user"/>
-                        <column property="space"/>
-                        <column property="contextRole"/>
-                        <column property="maxAssignments"/>
-                    </columns>
-                </dataGrid>
-                <hbox id="lookupActions" visible="false">
-                    <button id="selectButton" action="selectAction"/>
-                    <button id="discardButton" action="discardAction"/>
-                </hbox>
-            </vbox>
-            <vbox id="detailsLayout" height="100%">
-                <formLayout id="form" dataContainer="spaceMembershipDc">
-                    <responsiveSteps>
-                        <responsiveStep minWidth="0" columns="1"/>
-                        <responsiveStep minWidth="40em" columns="2"/>
-                    </responsiveSteps>
-                    <entityPicker id="userField" property="user">
-                        <actions>
-                            <action id="entityLookupAction" type="entity_lookup"/>
-                            <action id="entityClearAction" type="entity_clear"/>
-                        </actions>
-                    </entityPicker>
-                    <entityPicker id="spaceField" property="space">
-                        <actions>
-                            <action id="entityLookupAction" type="entity_lookup"/>
-                            <action id="entityClearAction" type="entity_clear"/>
-                        </actions>
-                    </entityPicker>
-                    <select id="contextRoleField" property="contextRole"/>
-                    <textField id="maxAssignmentsField" property="maxAssignments"/>
-                </formLayout>
-                <hbox id="detailActions">
-                    <button id="saveButton" text="msg:///actions.Save" icon="CHECK" themeNames="primary"/>
-                    <button id="cancelButton" text="msg:///actions.Cancel" icon="BAN"/>
-                </hbox>
-            </vbox>
-        </formLayout>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="spaceMembershipsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <button id="createButton" action="spaceMembershipsDataGrid.createAction"/>
+            <button id="editButton" action="spaceMembershipsDataGrid.editAction"/>
+            <button id="removeButton" action="spaceMembershipsDataGrid.removeAction"/>
+            <simplePagination id="pagination" dataLoader="spaceMembershipsDl"/>
+        </hbox>
+        <dataGrid id="spaceMembershipsDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="spaceMembershipsDc"
+                  columnReorderingAllowed="true">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="user"/>
+                <column property="space"/>
+                <column property="contextRole"/>
+                <column property="maxAssignments"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
     </layout>
 </view>

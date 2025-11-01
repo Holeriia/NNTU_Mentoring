@@ -29,8 +29,8 @@ repositories {
 }
 
 dependencies {
-    implementation 'io.jmix.multitenancy:jmix-multitenancy-starter'
-    implementation 'io.jmix.multitenancy:jmix-multitenancy-flowui-starter'
+//    implementation 'io.jmix.multitenancy:jmix-multitenancy-starter'
+//    implementation 'io.jmix.multitenancy:jmix-multitenancy-flowui-starter'
 
     implementation 'io.jmix.bpm:jmix-bpm-starter'
     implementation 'io.jmix.bpm:jmix-bpm-flowui-starter'
