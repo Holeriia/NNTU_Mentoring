@@ -7,17 +7,39 @@
                   class="com.company.nntu_mentoring.entity.Space">
             <fetchPlan extends="_base">
                 <property name="owner" fetchPlan="_instance_name"/>
+
+                <property name="memberships" fetchPlan="_base">
+                    <property name="user" fetchPlan="_instance_name"/>
+                </property>
             </fetchPlan>
             <loader id="spaceDl"/>
+
+            <collection id="membershipsDc" property="memberships"/>
         </instance>
+
+        <collection class="com.company.nntu_mentoring.entity.User"
+                    id="usersDc">
+            <fetchPlan extends="_base">
+                <property name="username"/>
+            </fetchPlan>
+            <loader id="usersDl">
+                <query>
+                    <![CDATA[select u from User u]]>
+                </query>
+            </loader>
+        </collection>
+
     </data>
+
     <facets>
         <dataLoadCoordinator auto="true"/>
     </facets>
+
     <actions>
         <action id="saveAction" type="detail_saveClose"/>
         <action id="closeAction" type="detail_close"/>
     </actions>
+
     <layout>
         <formLayout id="form" dataContainer="spaceDc">
             <responsiveSteps>
@@ -25,14 +47,45 @@
                 <responsiveStep minWidth="40em" columns="2"/>
             </responsiveSteps>
             <textField id="nameField" property="name"/>
-            <textField id="descriptionField" property="description"/>
-            <entityPicker id="ownerField" property="owner">
+            <textArea id="descriptionField" property="description"/>
+            <entityComboBox id="ownerField"
+                            property="owner"
+                            itemsContainer="usersDc">
                 <actions>
-                    <action id="entityLookupAction" type="entity_lookup"/>
-                    <action id="entityClearAction" type="entity_clear"/>
+                    <action id="entityClear" type="entity_clear"/>
                 </actions>
-            </entityPicker>
+            </entityComboBox>
         </formLayout>
+
+        <h4 text="spaceMemberships"/>
+        <hbox id="membershipsButtonsPanel" classNames="buttons-panel">
+            <button action="membershipsDataGrid.create"/>
+            <button action="membershipsDataGrid.edit"/>
+            <button action="membershipsDataGrid.remove"/>
+        </hbox>
+        <dataGrid id="membershipsDataGrid"
+                  dataContainer="membershipsDc"
+                  width="100%"
+                  minHeight="200px">
+            <actions>
+                <action id="create" type="list_create">
+                    <properties>
+                        <property name="openMode" value="DIALOG"/>
+                    </properties>
+                </action>
+                <action id="edit" type="list_edit">
+                    <properties>
+                        <property name="openMode" value="DIALOG"/>
+                    </properties>
+                </action>
+                <action id="remove" type="list_remove"/>
+            </actions>
+            <columns>
+                <column property="user.username" header="SpaceMembership.user" width="50%"/>
+                <column property="contextRole" header="SpaceMembership.contextRole" width="30%"/>
+                <column property="maxAssignments" header="SpaceMembership.maxAssignments" width="20%"/>
+            </columns>
+        </dataGrid>
         <hbox id="detailActions">
             <button id="saveAndCloseButton" action="saveAction"/>
             <button id="closeButton" action="closeAction"/>
