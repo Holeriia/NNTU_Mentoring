@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://mentorPriorityDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="mentorPriorityDc"
+                  class="com.company.nntu_mentoring.entity.MentorPriority">
+            <fetchPlan extends="_base">
+                <property name="application" fetchPlan="_instance_name"/>
+                <property name="priorityUser" fetchPlan="_instance_name"/>
+            </fetchPlan>
+            <loader id="mentorPriorityDl"/>
+        </instance>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="mentorPriorityDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <textField id="sysTenantIdField" property="sysTenantId"/>
+            <entityPicker id="applicationField" property="application">
+                <actions>
+                    <action id="entityLookupAction" type="entity_lookup"/>
+                    <action id="entityClearAction" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <entityPicker id="priorityUserField" property="priorityUser">
+                <actions>
+                    <action id="entityLookupAction" type="entity_lookup"/>
+                    <action id="entityClearAction" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+            <textField id="priorityNumberField" property="priorityNumber"/>
+        </formLayout>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>

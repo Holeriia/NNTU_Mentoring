@@ -6,12 +6,14 @@
         <instance id="applicationDc"
                   class="com.company.nntu_mentoring.entity.Application">
             <fetchPlan extends="_base">
-                <property name="initiator" fetchPlan="_instance_name"/>
                 <property name="priorities" fetchPlan="_base">
                     <property name="priorityUser" fetchPlan="_instance_name"/>
                 </property>
+                <property name="initiator" fetchPlan="_instance_name"/>
+                <property name="approvedRecipient" fetchPlan="_instance_name"/>
             </fetchPlan>
             <loader id="applicationDl"/>
+            <collection id="prioritiesDc" property="priorities"/>
         </instance>
     </data>
     <facets>
@@ -28,17 +30,43 @@
                 <responsiveStep minWidth="40em" columns="2"/>
             </responsiveSteps>
             <textField id="titleField" property="title"/>
-            <textField id="descriptionField" property="description"/>
+            <textArea id="descriptionField" property="description"/>
             <select id="statusField" property="status"/>
-            <select id="processDirectionField" property="processDirection"/>
-            <entityPicker id="initiatorField" property="initiator">
-                <actions>
-                    <action id="entityLookupAction" type="entity_lookup"/>
-                    <action id="entityClearAction" type="entity_clear"/>
-                </actions>
-            </entityPicker>
+            <entityPicker id="initiatorField" property="initiator"/>
+            <entityPicker id="approvedRecipientField" property="approvedRecipient"/>
             <textField id="currentPriorityIndexField" property="currentPriorityIndex"/>
         </formLayout>
+
+        <hr/>
+
+        <h4 text="MentorPriority"/>
+
+        <hbox id="prioritiesButtonsPanel" classNames="buttons-panel">
+            <button action="mentorPriorityDataGrid.create"/>
+            <button action="mentorPriorityDataGrid.edit"/>
+            <button action="mentorPriorityDataGrid.remove"/>
+        </hbox>
+
+        <dataGrid id="mentorPriorityDataGrid" dataContainer="prioritiesDc" width="100%" minHeight="200px">
+            <actions>
+                <action id="create" type="list_create">
+                    <properties>
+                        <property name="openMode" value="DIALOG"/>
+                    </properties>
+                </action>
+                <action id="edit" type="list_edit">
+                    <properties>
+                        <property name="openMode" value="DIALOG"/>
+                    </properties>
+                </action>
+                <action id="remove" type="list_remove"/>
+            </actions>
+            <columns>
+                <column property="priorityUser.username" header="MentorPriority.priorityUser" width="70%"/>
+                <column property="priorityNumber" header="MentorPriority.priorityNumber" width="30%"/>
+            </columns>
+        </dataGrid>
+
         <hbox id="detailActions">
             <button id="saveAndCloseButton" action="saveAction"/>
             <button id="closeButton" action="closeAction"/>

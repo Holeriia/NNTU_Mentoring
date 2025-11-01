@@ -1,5 +1,6 @@
 package com.company.nntu_mentoring.entity;
 
+import io.jmix.core.annotation.TenantId;
 import io.jmix.core.entity.annotation.JmixGeneratedValue;
 import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
@@ -19,6 +20,10 @@ public class Application {
     @Column(name = "ID", nullable = false)
     @Id
     private UUID id;
+
+    @TenantId
+    @Column(name = "SYS_TENANT_ID")
+    private String sysTenantId;
 
     @InstanceName
     @Column(name = "TITLE")
@@ -49,6 +54,14 @@ public class Application {
 
     @OneToMany(mappedBy = "application")
     private List<ApplicationClarification> clarifications;
+
+    public String getSysTenantId() {
+        return sysTenantId;
+    }
+
+    public void setSysTenantId(String sysTenantId) {
+        this.sysTenantId = sysTenantId;
+    }
 
     public List<ApplicationClarification> getClarifications() {
         return clarifications;

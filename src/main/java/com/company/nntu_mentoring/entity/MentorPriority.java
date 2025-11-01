@@ -1,5 +1,6 @@
 package com.company.nntu_mentoring.entity;
 
+import io.jmix.core.annotation.TenantId;
 import io.jmix.core.entity.annotation.JmixGeneratedValue;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import jakarta.persistence.*;
@@ -18,6 +19,10 @@ public class MentorPriority {
     @Id
     private UUID id;
 
+    @TenantId
+    @Column(name = "SYS_TENANT_ID")
+    private String sysTenantId;
+
     @JoinColumn(name = "APPLICATION_ID")
     @ManyToOne(fetch = FetchType.LAZY)
     private Application application;
@@ -28,6 +33,14 @@ public class MentorPriority {
 
     @Column(name = "PRIORITY_NUMBER")
     private Integer priorityNumber;
+
+    public String getSysTenantId() {
+        return sysTenantId;
+    }
+
+    public void setSysTenantId(String sysTenantId) {
+        this.sysTenantId = sysTenantId;
+    }
 
     public Integer getPriorityNumber() {
         return priorityNumber;

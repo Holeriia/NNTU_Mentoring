@@ -1,5 +1,6 @@
 package com.company.nntu_mentoring.entity;
 
+import io.jmix.core.annotation.TenantId;
 import io.jmix.core.entity.annotation.JmixGeneratedValue;
 import io.jmix.core.metamodel.annotation.InstanceName;
 import io.jmix.core.metamodel.annotation.JmixEntity;
@@ -18,6 +19,10 @@ public class Space {
     @Id
     private UUID id;
 
+    @TenantId
+    @Column(name = "SYS_TENANT_ID")
+    private String sysTenantId;
+
     @InstanceName
     @Column(name = "NAME")
     private String name;
@@ -28,6 +33,14 @@ public class Space {
     @JoinColumn(name = "OWNER_ID")
     @ManyToOne(fetch = FetchType.LAZY)
     private User owner;
+
+    public String getSysTenantId() {
+        return sysTenantId;
+    }
+
+    public void setSysTenantId(String sysTenantId) {
+        this.sysTenantId = sysTenantId;
+    }
 
     public User getOwner() {
         return owner;

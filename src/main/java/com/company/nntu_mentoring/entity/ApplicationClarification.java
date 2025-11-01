@@ -1,5 +1,6 @@
 package com.company.nntu_mentoring.entity;
 
+import io.jmix.core.annotation.TenantId;
 import io.jmix.core.entity.annotation.JmixGeneratedValue;
 import io.jmix.core.metamodel.annotation.JmixEntity;
 import jakarta.persistence.*;
@@ -19,6 +20,10 @@ public class ApplicationClarification {
     @Id
     private UUID id;
 
+    @TenantId
+    @Column(name = "SYS_TENANT_ID")
+    private String sysTenantId;
+
     @JoinColumn(name = "APPLICATION_ID")
     @ManyToOne(fetch = FetchType.LAZY)
     private Application application;
@@ -33,6 +38,14 @@ public class ApplicationClarification {
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "CREATION_DATE")
     private Date creationDate;
+
+    public String getSysTenantId() {
+        return sysTenantId;
+    }
+
+    public void setSysTenantId(String sysTenantId) {
+        this.sysTenantId = sysTenantId;
+    }
 
     public Date getCreationDate() {
         return creationDate;
